@@ -1,190 +1,251 @@
 # Atlas Privacy Policy
 
 **Effective date:** April 11, 2026
-**Last updated:** April 11, 2026
+**Last updated:** December 16, 2026
 
 ## Summary
 
-This is a plain-language summary. The full policy is below and takes precedence.
+This is a plain-language summary. The full policy below takes precedence.
 
-- **What Atlas collects:** your phone number or email (for sign-in), a username you pick, anything you post, your approximate location so we can unlock countries/states/counties on your globe, and basic device info needed to send you push notifications.
-- **What we never collect:** your contacts, your browsing history, your health data, your exact address, your payment info.
-- **Who we share data with:** Supabase (our database host), Mapbox (for map tiles), Apple (for push notifications and Sign in with Apple), and Google (only if you use Google Sign-In). None of them sell your data.
-- **What you control:** you can make your profile private, block or mute other users, turn off push notifications, and delete your account at any time. Deleting your account removes all your data from our servers.
-- **How to reach us:** email itsatlasapp@gmail.com.
+- **What Atlas collects:**
+  - Your phone number, email, or Apple/Google sign-in details.
+  - A username you pick and anything you post.
+  - Your location. We use it to unlock countries, states, and counties on your globe and, if City Exploration is on, to draw the streets you've walked in your home city.
+  - The location data stored inside photos you choose to import.
+  - Crash reports.
+  - The device token needed for push notifications.
+- **What we never collect:** your contacts, browsing history, health data, payment details, or advertising identifier. We never sell your data or use it for advertising.
+- **Who we share data with:**
+  - Our infrastructure providers: Supabase (database), Mapbox (maps and place search), Apple (maps search, place names, push, Sign in with Apple, Apple Music), and Sentry (crash reports).
+  - OpenStreetMap (city outlines) and Google (only if you sign in with Google).
+- **What you control:**
+  - Make your profile private, block or mute people, and pause or turn off City Exploration.
+  - Delete your street history, turn off notifications, and delete your account at any time.
+  - Deleting your account removes your data from our servers.
+- **Contact:** itsatlasapp@gmail.com
 
 ---
 
 ## 1. Who we are
 
-Atlas is an iOS travel social app built by a solo developer based in the United States. This Privacy Policy explains what data we collect when you use Atlas, why we collect it, who we share it with, and the choices you have. Throughout this policy, "we," "us," and "Atlas" refer to the app and its operator. "You" refers to the person using Atlas.
+Atlas is an iOS travel social app built by a solo developer based in the United States. This policy explains what data Atlas collects, why, who it is shared with, and the choices you have. "We," "us," and "Atlas" mean the app and its operator. "You" means the person using Atlas.
 
-If you have any questions about this policy or how your data is handled, contact us at **itsatlasapp@gmail.com**. We read every email and respond personally.
+Questions about this policy or your data: **itsatlasapp@gmail.com**. We read every email and reply personally.
 
 ## 2. What Atlas does, and why data is involved
 
 Atlas is a travel journal and social network. The core loop is:
 
-1. You walk, drive, or fly into a new country, state, or county.
-2. Atlas uses your phone's location to detect where you are.
-3. After you've spent enough time in that region, Atlas "unlocks" it on your personal globe.
-4. You can post photos and notes about the trip, share a postcard, and browse other travelers' journeys.
+1. You go somewhere: a new country, state, county, or a new street in your own city.
+2. Atlas uses your phone's location to work out where you are.
+3. Once you've spent enough time there, Atlas "unlocks" that place on your personal globe.
+4. You can post photos and notes, send postcards, plan trips, and follow other travelers.
 
-Every piece of data we collect exists to make that loop work, to keep your account secure, or to protect the community. We don't collect data for advertising. We don't collect data to resell. We don't build shadow profiles.
+Every piece of data we collect exists to make that loop work, to keep your account secure, to fix crashes, or to protect the community. We don't collect data for advertising or to resell, and we don't build profiles of people who don't use Atlas.
 
 ## 3. The data we collect
 
 ### 3.1 Account and profile data
 
-When you sign up, you give us one of the following, depending on how you choose to sign in:
+When you sign up, we receive one of the following, depending on how you sign in:
 
-- **Phone number** (one-time SMS code sign-in): we send you a 6-digit code via SMS and store your phone number so we can recognize you next time you sign in.
-- **Google account email and name** (Google Sign-In): Google tells us your email address and display name. We store a reference to your Google account so we can recognize you next time.
-- **Apple ID email (or private relay address) and name** (Sign in with Apple, coming soon): Apple tells us your email (real or relay) and optional name. We store a reference to your Apple ID.
+- **Phone number** (SMS code sign-in). We text you a 6-digit code and store your number so we recognise you next time.
+- **Apple ID email (real or private-relay) and name** (Sign in with Apple). Apple shares your email and, if you allow it, your name.
+- **Google account email and name** (Google Sign-In). Google shares your email and display name.
 
-Once you're in, you choose a **username**, and you can optionally add a **bio**, **profile photo**, and **home country**. You can change or remove any of these at any time from Edit Profile.
+You then choose a **username**, and you can optionally add a **bio**, **profile photo**, **home country**, and **travel interests**. You can change or remove these at any time in Edit Profile.
 
 ### 3.2 Location data
 
-Location is the heart of how Atlas works. We collect your approximate location in two modes:
+Location is how Atlas works. The app reads your location in two ways:
 
-- **When you're using the app (foreground):** standard GPS + WiFi positioning when the app is open.
-- **When the app is in the background:** low-power "significant location change" monitoring. This is an iOS feature that only wakes the app when your phone has moved several hundred meters or more. It does not continuously track you. It does not drain your battery.
+- **While you're using Atlas:** standard GPS and Wi-Fi positioning.
+- **In the background (only if you allow "Always"):** iOS "significant location change" monitoring. It wakes Atlas only when your phone has moved a meaningful distance. It is not continuous tracking. Every feature also works with "While Using."
 
-**How we use your location:**
+We use your location in three ways.
 
-We use your location only to determine which country, state, or county you are currently in. We convert each GPS reading into a country code (like `USA`), a state name (like `California`), and, for the United States, a county FIPS code (like `06037` for Los Angeles County). **These country/state/county codes are what we store.** We do **not** store your raw GPS coordinates in our database, and we do not build a history of your movements.
+**a) Unlocking places.** Each location reading is turned into a place:
+- a country code (e.g. `USA`);
+- a state or province;
+- a county or district (e.g. US county code `06037`).
 
-Atlas uses a time threshold before an unlock counts: you need to accumulate a certain amount of time in a region before it unlocks. That timer runs entirely on your device. We do not send per-minute location pings to our servers.
+To do this, your coordinates are sent to Apple's geocoding service. We store the **places you've unlocked and when you unlocked them**, not the coordinates used to work them out. The time-in-place timer that decides when a place unlocks runs on your device.
 
-**You can revoke location access at any time** in iOS Settings → Privacy & Security → Location Services → Atlas. If you revoke access, you can still use Atlas to browse your feed, view other users, and see your existing globe — you just won't unlock new regions automatically.
+**b) City Exploration (street-level history).** If City Exploration is on, Atlas records a **simplified trail of the GPS points you've walked or driven**, as precise coordinates with start and end times. It uses this trail to reveal the streets you've explored on your globe.
 
-### 3.3 Content you create
+Atlas also works out your **home city** from where you spend most of your time. It stores:
+- the city's name and outline;
+- which small areas (each a couple of hundred meters across) of the city you've visited.
 
-Anything you post inside Atlas is stored on our servers so other users can see it (subject to your privacy setting). This includes:
+Details:
+- **Visibility:** this history is visible **only to you**. Other users can never see your trail, your home city's explored areas, or your live location.
+- **Default:** City Exploration is **on by default**.
+- **Turning it off:** go to **Settings → City Exploration**. You can also pause it for the day.
+- **Deleting it:** you can delete your whole street history at any time in **Settings → Delete all tracks**.
 
-- **Unlock posts** — short notes you write when you unlock a new region
-- **Postcards** — photos and captions you share after a trip
-- **Comments** on other users' posts
-- **Likes** on other users' posts
-- **Trips** — titled collections of places, photos, songs, and posts
-- **Wishlist** countries you want to visit
-- **Direct messages** you send to other users
+**c) Location on posts.** When you tag a place on a postcard or trip, we store the place name and its coordinates. You pick that place, and it's shown to whoever can see the post. Atlas never adds your live location to a post.
 
-Photos you upload are stored in encrypted cloud storage managed by our database host (Supabase). Only the URL to the photo is in the database; the file sits in object storage.
+**Your choices.** You can turn location access off at any time in iOS Settings → Privacy & Security → Location Services → Atlas. You can still browse your feed and your existing globe; new places just won't unlock automatically.
 
-### 3.4 Social graph
+### 3.3 Photo library (Import from Photos)
 
-We record who you follow, who follows you, who you block, and who you mute. This information is used to build your feed, suggest new travelers, and hide content you don't want to see.
+Atlas offers a one-time **Import from Photos** feature that unlocks places you've already been. If you use it:
+- Atlas reads the **location and date stored in your photos**, across the photos you give it access to.
+- The photos themselves **never leave your device** and are never uploaded by this feature.
+- The photo locations are turned into places on your device, with help from Apple's geocoding service. Only the resulting unlocked places are saved to your account.
 
-### 3.5 Device and push notification data
+Separately, when you add photos to a postcard, trip, or your profile, **only the photos you pick** are uploaded, so they can be shown in Atlas.
 
-If you allow push notifications, Atlas asks iOS for a device token (APNs token) and stores it on our server so we can send you notifications when someone likes your post, comments, mentions you, follows you, or sends you a message. You can turn off push notifications entirely in iOS Settings or control which categories you receive in Atlas → Settings → Push Notifications.
+### 3.4 Content you create
 
-We also store basic device info associated with the token: the platform (always `ios` today) and when the token was registered. We do **not** collect your device's advertising identifier, your IP address beyond what's automatically logged by our hosting provider for abuse protection, your browser history, or any information about other apps on your phone.
+Anything you post is stored on our servers so it can be shown to others, according to your privacy setting. This includes:
+- postcards and their photos, captions, tagged places, restaurants, activities, and soundtrack;
+- comments, likes, and stamps;
+- trips, along with their places, links, chat messages, and songs;
+- wishlists and saved collections;
+- drafts you save;
+- **direct messages**, which are stored so they can be delivered and shown to you and the recipient.
 
-### 3.6 Reports
+Photos are stored in cloud storage run by Supabase, our database host.
 
-If you report a post, comment, or another user, we store your report so our moderation team (currently, one human — the developer) can review it. We never tell the person you reported that you were the reporter.
+### 3.5 Social graph
 
-### 3.7 What we do NOT collect
+We record who you follow, who follows you, and who you block or mute. We use this to build your feed, suggest travelers, and hide content you don't want to see.
 
-To be explicit: Atlas does **not** collect or access any of the following:
+### 3.6 Device, notifications, and app usage
 
-- Your contacts / address book
-- Your call or SMS history
-- Your photo library metadata (we only read files you explicitly pick from the photo picker)
-- Your browsing history or URLs visited outside Atlas
-- Your health or fitness data
-- Your payment or credit card information (Atlas is currently free)
-- Your email contents
-- Your exact home address
-- Background microphone, camera, or screen recording
-- Device advertising identifiers (IDFA)
+- **Push notifications.** If you allow notifications, we store your device's push token and your notification preferences, so we can tell you when someone interacts with you. Turn categories on or off in Atlas → Settings → Push Notifications, or turn them all off in iOS Settings.
+- **Onboarding progress.** We record which sign-up step your account has reached. This helps us find where new users get stuck. It is linked to your account and used only to improve Atlas.
+
+### 3.7 Crash and performance reports
+
+When Atlas crashes or hits an error, it sends a diagnostic report to **Sentry**, our crash-reporting provider. A report contains:
+- the technical details of the error;
+- your device model and iOS version;
+- the app version;
+- a random account ID, so we can tell whether one person keeps hitting the same bug.
+
+For a small sample of sessions, Sentry also receives timing data about how fast screens and network requests are.
+
+Reports **do not** include your name, username, email, phone number, messages, photos, or location. We strip identifying details before a report is sent, and we have turned off screenshots in reports.
+
+### 3.8 Reports and moderation
+
+If you report a post, comment, message, or user, we store the report so it can be reviewed. The person you reported is never told who reported them.
+
+### 3.9 What we do NOT collect
+
+Atlas does **not** collect or access any of the following:
+- your contacts or address book;
+- your call or SMS history;
+- your browsing history;
+- your health or fitness data;
+- payment information (Atlas is free);
+- your microphone or camera;
+- your device's advertising identifier (IDFA).
+
+Atlas does not track you across other companies' apps or websites.
 
 ## 4. How we use your data
 
-We use the data listed above only to:
+We use the data above only to:
 
-1. **Run the app.** Authenticate you, show you a feed, unlock regions on your globe, and deliver the features of Atlas.
+1. **Run Atlas.** Sign you in, unlock places on your globe, show your feed, and deliver messages and notifications.
 2. **Protect the community.** Review reports, enforce blocks, and investigate abuse.
-3. **Send you notifications you asked for.** If you enabled push, we'll ping you when someone interacts with your content.
-4. **Fix bugs.** If the app crashes, we may log the stack trace (never your personal data) to figure out what went wrong.
+3. **Fix and improve the app.** Diagnose crashes and slow screens, and see where sign-up is confusing.
 
-We do **not** use your data for any form of advertising, profiling, behavioral targeting, or sale to third parties. We do not build audience segments. We do not share your data with data brokers.
+We do **not** use your data for advertising, behavioral targeting, or profiling, and we never sell or rent it.
 
 ## 5. Who we share data with
 
-Atlas is built on a small number of trusted infrastructure providers. They are contractually required to handle your data in accordance with their own privacy standards and to only process data as needed to provide their services to us.
+Atlas runs on a small number of service providers. Each one only processes data as needed to provide its service to us.
 
-| Provider | What they do | What data they see |
+| Provider | What they do | What they receive |
 |---|---|---|
-| **Supabase** | Our database and file storage host | All app data: your profile, posts, photos, messages, trips, visits, etc. Encrypted at rest and in transit. |
-| **Mapbox** | Map tiles and geocoding | Your device's anonymous requests for map tiles as you pan/zoom. Your user identity is **not** sent with these requests. |
-| **Apple** | Push notifications (APNs), Sign in with Apple (coming soon), App Store distribution | Your APNs device token (a random string, not your Apple ID). For Sign in with Apple, your email or private-relay address. |
-| **Google** | Google Sign-In (only if you use it) | Your Google email and basic profile. Only if you choose to sign in with Google. |
-| **Twilio** (via Supabase) | SMS delivery for phone sign-in codes | Your phone number, only long enough to deliver the 6-digit code. |
+| **Supabase** | Database, file storage, and sign-in | All account and app data in sections 3.1–3.8. Encrypted in transit and at rest. |
+| **Mapbox** | Map display and city / place search | Map tile requests as you browse the globe. Text you type into city search, and approximate coordinates when looking up your home city. |
+| **Apple** | Place names (geocoding), place search on postcards, push notifications, Sign in with Apple, Apple Music | Coordinates to turn into place names; text you search for; your push token; your Apple sign-in details; song searches if you add a soundtrack. |
+| **Sentry** | Crash and performance reporting | The diagnostic reports described in 3.7. |
+| **OpenStreetMap (Nominatim)** | City outlines for your home city | The name of your home city (not your account or exact location). |
+| **Google** | Google Sign-In (only if you use it) | Your sign-in with Google. |
+| **Twilio** (via Supabase) | Delivers SMS sign-in codes | Your phone number, only to deliver the code. |
+| **Resend** | Emails new abuse reports to our moderator | The contents of a report you file. |
 
-We have **no** advertising partners, no analytics providers, no crash-reporting SaaS. We are not selling your data to anyone.
+We have **no** advertising or data-broker partners.
 
-## 6. Where your data lives
+## 6. What other users can see
 
-Our database and file storage are hosted in the United States. If you are outside the US, using Atlas means your data is transferred to and stored in the US. By using Atlas, you consent to this transfer.
+- **Profile:** your username, profile photo, bio, and follower and following counts. Anyone signed in to Atlas can see these.
+- **Your travels and posts:** the countries, states, and counties you've unlocked, your globe, trips, wishlist, posts, comments, the places you tag, and your follower lists.
+  - If your account is **public**, any signed-in user can see them.
+  - If your account is **private** (Settings → Private Account), only followers you approve can see them.
+- **Messages:** direct messages, including postcards sent in a message, are visible only to you and the person you're talking to.
+- **Blocking:** someone you block can't see your travels or posts, follow you, or message you.
+- **Never shown to other users:**
+  - your live location;
+  - your City Exploration trail;
+  - your home city's explored areas;
+  - your phone number;
+  - your email.
 
-## 7. How long we keep data
+## 7. Where your data lives
 
-- **Account data:** for as long as your account is active, plus up to 30 days of backup retention after you delete your account. After that it is permanently gone.
-- **Posts, trips, messages, visits:** deleted immediately when you delete your account or remove them individually.
-- **Abuse-related records** (reports, blocks): retained for as long as needed to enforce our community standards, even if your account is deleted.
-- **Server logs** (hosting provider): typically rolled over within 30 days.
+Our database and file storage are hosted in the United States. If you use Atlas from outside the US, your data is transferred to and stored in the US.
 
-## 8. Your rights and choices
+## 8. How long we keep data
 
-You are in control of your data. Inside Atlas you can:
+- **While your account is active:** we keep your data until you delete it or delete your account.
+- **Deleting your account** immediately and permanently removes:
+  - your profile, posts, photos, comments, likes, and stamps;
+  - your trips, messages, and wishlist;
+  - your unlocked places, City Exploration history, and home city;
+  - reports you filed or that were filed about you, and your blocks;
+  - your notification settings and push tokens;
+  - your sign-in record.
 
-- **See everything you've posted** on your profile page
-- **Edit** your username, bio, avatar, and home country at any time
-- **Make your profile private** so only followers see your posts
-- **Block or mute** any user
-- **Turn off any push notification category**
-- **Delete your account**, which permanently removes your profile, posts, photos, comments, likes, trips, messages, visits, wishlist, blocks, and push tokens from our database in a single transaction
+  Copies in our database provider's backups expire within **30 days**.
+- **Crash reports** are kept by Sentry for no more than **90 days**.
+- **Hosting logs** are typically rolled over within **30 days**.
 
-If you prefer, you can email **itsatlasapp@gmail.com** with any of these requests:
+## 9. Your rights and choices
 
-- A copy of your data in a machine-readable format ("data export")
-- Correction of data we hold about you
-- Deletion of specific data
-- Restriction or objection to processing
-- Any other privacy question
+Inside Atlas you can:
+- see everything you've posted on your profile;
+- edit your username, bio, photo, home country, and interests;
+- make your profile private;
+- block or mute anyone, and report content;
+- turn off City Exploration, pause it for a day, or delete your street history;
+- turn notification categories on or off;
+- **delete your account** (Settings → Account → Delete Account).
 
-We will respond within a reasonable time frame (typically within 14 days).
+You can also email **itsatlasapp@gmail.com** to ask for:
+- a copy of your data in a machine-readable format;
+- correction or deletion of specific data;
+- restriction of, or objection to, how we process your data;
+- anything else about your privacy.
 
-Depending on where you live, you may have additional rights under laws like the EU GDPR, the UK GDPR, the California Consumer Privacy Act (CCPA), or similar. We honor all of those rights for every Atlas user regardless of jurisdiction, because it's simpler and more honest than drawing lines on a map.
+We aim to reply within 14 days. Depending on where you live, you may have rights under laws such as the EU or UK GDPR or the California Consumer Privacy Act. We honor these rights for every Atlas user, wherever you live.
 
-## 9. Children
+## 10. Children
 
-Atlas is not intended for anyone under **13 years of age**. We do not knowingly collect data from children under 13. If we learn that we have collected data from a child under 13, we will delete it immediately. If you are a parent or guardian and you believe your child has provided data to Atlas, please email us.
+Atlas is not intended for anyone under **13**. We do not knowingly collect data from children under 13. If we learn that we have, we will delete it. If you believe your child has given data to Atlas, please email us.
 
-## 10. Security
+## 11. Security
 
-We use industry-standard security practices:
+- All traffic between the app and our servers is encrypted (TLS).
+- Data is encrypted at rest by our database provider.
+- Database rules (row-level security) limit each account to its own private data. City Exploration history and home-city data can be read only by their owner.
+- Atlas doesn't use passwords. Sign-in is by SMS code, Apple, or Google.
+- Deleting your account requires two confirmations.
 
-- All network traffic between the app and our servers is encrypted with TLS.
-- Data at rest is encrypted by Supabase.
-- Database access is protected by row-level security (RLS), meaning you can only read and write your own data.
-- Passwords are never stored; we rely on phone/OAuth/Apple sign-in.
-- Sensitive account actions (like deleting your account) require two confirmations.
+No system is perfect. If a breach affects your data, we will tell you as soon as we reasonably can, along with what we know and what we're doing about it.
 
-No security system is perfect. If we become aware of a data breach affecting you, we will notify you as soon as we reasonably can and tell you what we know and what we're doing about it.
+## 12. Changes to this policy
 
-## 11. Changes to this policy
+When we change this policy, we update the **Last updated** date above. For significant changes, such as new kinds of data, new providers, or changes to your rights, we will notify you in the app at least 14 days before they take effect.
 
-If we make material changes to this policy, we will update the **Last updated** date at the top and notify you inside the app. For significant changes (new data types collected, new third parties, changes to your rights), we'll give you at least 14 days' notice before the change takes effect.
-
-## 12. Contact
-
-Questions, complaints, or requests about this policy:
+## 13. Contact
 
 **itsatlasapp@gmail.com**
 
-Atlas is a solo-developer project. Emails are read by the person who built the app, and replies come from a real human, usually within a few days.
+Atlas is a solo-developer project. Emails are read by the person who built the app, and replies come from a real human.

@@ -1,7 +1,7 @@
 # Atlas Terms of Service
 
 **Effective date:** April 11, 2026
-**Last updated:** April 11, 2026
+**Last updated:** December 2, 2026
 
 ## Summary
 
@@ -56,9 +56,9 @@ Atlas is a community, and we take the community seriously. You agree **not** to 
 - Violates **any applicable law** in your jurisdiction or the user's jurisdiction
 - Promotes or facilitates **illegal activity**
 
-We reserve the right to remove any content, suspend any account, and permanently ban any user who violates these rules — at our sole discretion, and without warning for the most severe violations. We also cooperate with law enforcement when required.
+**Atlas has zero tolerance for objectionable content and abusive users.** We reserve the right to remove any content, suspend any account, and permanently ban any user who violates these rules — at our sole discretion, and without warning for the most severe violations. We also cooperate with law enforcement when required.
 
-**Reporting content:** if you see something that violates these rules, use the Report button inside the app (available on posts, comments, and user profiles) or email itsatlasapp@gmail.com. We review every report.
+**Reporting content:** if you see something that violates these rules, use the Report button inside the app (available on posts, comments, direct messages, and user profiles) or email itsatlasapp@gmail.com. We review every report within 24 hours, remove content that breaks these rules, and ban the users who posted it. You can also block any user from their profile.
 
 ## 5. Your content belongs to you
 
@@ -75,7 +75,7 @@ This license ends for any given piece of content when you delete it, with two ex
 
 Atlas's primary feature is unlocking countries, states, and counties based on your location. To use this feature, Atlas requests iOS location permissions in both "when in use" and "always" modes. The "always" mode uses iOS's low-power significant-location-change monitoring — not continuous GPS — to detect when you have moved into a new region.
 
-By enabling location access, you consent to Atlas using your location solely to detect which region you are in and how long you have been there. Our [Privacy Policy](privacy-policy.md) explains in detail what we do and don't store.
+By enabling location access, you consent to Atlas using your location to detect which region you are in and how long you have been there, and, if City Exploration is turned on, to record the streets you explore in your home city (visible only to you). Our [Privacy Policy](privacy-policy.md) explains in detail what we store and how to turn it off or delete it.
 
 If you disable location permissions, the unlock feature will not work automatically, but you can still use the rest of the app: browse your feed, create posts, view other users, and manage existing unlocks.
 
